@@ -1,0 +1,17 @@
+
+# Core project dependencies
+numpy
+opencv-python
+pydantic
+python-dotenv
+
+# API and backend
+fastapi
+uvicorn
+
+# Data processing
+pandas
+scikit-learn
+
+# Testing
+pytest

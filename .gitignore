@@ -1,0 +1,40 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Model weights and datasets
+*.pt
+*.pth
+*.onnx
+*.h5
+*.pkl
+datasets/
+data/
+models/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
