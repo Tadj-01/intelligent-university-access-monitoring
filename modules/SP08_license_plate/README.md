@@ -1,6 +1,6 @@
 # SP8: License Plate Reading
 
-Finds a license plate in a video frame, enlarges it and reads its text.
+`Finds a license plate in a video frame and reads its text. Bicubic enlargement is optional (off by default).`
 
 **Chain:** SP1 (frame) → SP7 (vehicle box) → **SP8** → SP10 (authorization)
 
@@ -30,11 +30,11 @@ print(result)
 
 ## Input
 
-| Field | Meaning |
-|---|---|
-| `frame` | Full image (OpenCV, BGR), from SP1 |
-| `frame_id`, `detection_id` | Strings, from SP7 |
-| `vehicle_box` | Optional `BoundingBox` from SP7. Without it, the whole image is searched |
+| Field                          | Meaning                                                                    |
+| ------------------------------ | -------------------------------------------------------------------------- |
+| `frame`                      | Full image (OpenCV, BGR), from SP1                                         |
+| `frame_id`, `detection_id` | Strings, from SP7                                                          |
+| `vehicle_box`                | Optional `BoundingBox` from SP7. Without it, the whole image is searched |
 
 SP7 does not send the image, so the integration code must pass the matching frame.
 
@@ -59,17 +59,17 @@ Dataset: Kaggle `andrewmvd/car-plate-detection` (not included in this repository
 **Plate detection**, first 30 images, match if IoU ≥ 0.5:
 
 | Marked plates | Found | Correct | Precision | Recall |
-|---|---|---|---|---|
-| 34 | 38 | 26 | 0.68 | 0.76 |
+| ------------- | ----- | ------- | --------- | ------ |
+| 34            | 38    | 26      | 0.68      | 0.76   |
 
 Some "false positives" were real plates that the dataset had not marked (seen in Cars122 and Cars124), so precision may be underestimated.
 
 **Plate reading**, using the dataset's plate boxes on the first 30 images. 24 of 34 plates were evaluated; 10 were excluded as unreadable or not a plate number. Reference texts were transcribed with AI assistance from the plate crops.
 
-| | Exact | Character similarity | Wrong with confidence >= 0.5 |
-|---|---|---|---|
-| Without enhancement | 9/24 (38%) | 79% | 9 |
-| Bicubic x3 | 7/24 (29%) | 80% | 11 |
+|                     | Exact      | Character similarity | Wrong with confidence >= 0.5 |
+| ------------------- | ---------- | -------------------- | ---------------------------- |
+| Without enhancement | 9/24 (38%) | 79%                  | 9                            |
+| Bicubic x3          | 7/24 (29%) | 80%                  | 11                           |
 
 Bicubic enlargement showed no clear benefit on this small sample.
 

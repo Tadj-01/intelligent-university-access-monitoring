@@ -27,7 +27,7 @@ class PlateReading:
 class PlateReader:
     """Find a license plate in an image and read its text."""
 
-    def __init__(self, threshold: float = 0.5, enhance: bool = True):
+    def __init__(self, threshold: float = 0.5, enhance: bool = False):
         self.threshold = threshold
         self.enhance = enhance
         # Models are loaded once, then reused for every image
