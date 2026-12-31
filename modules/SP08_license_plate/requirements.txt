@@ -1,0 +1,3 @@
+open-image-models[onnx]
+easyocr
+opencv-python-headless
