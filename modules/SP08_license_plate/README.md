@@ -64,11 +64,18 @@ Dataset: Kaggle `andrewmvd/car-plate-detection` (not included in this repository
 
 Some "false positives" were real plates that the dataset had not marked (seen in Cars122 and Cars124), so precision may be underestimated.
 
-**Enhancement (bicubic x3)**, early check on 4 plates only: exactly correct readings were 2/4 without enhancement and 1/4 with it. This sample is too small to draw a conclusion.
+**Plate reading**, using the dataset's plate boxes on the first 30 images. 24 of 34 plates were evaluated; 10 were excluded as unreadable or not a plate number. Reference texts were transcribed with AI assistance from the plate crops.
+
+| | Exact | Character similarity | Wrong with confidence >= 0.5 |
+|---|---|---|---|
+| Without enhancement | 9/24 (38%) | 79% | 9 |
+| Bicubic x3 | 7/24 (29%) | 80% | 11 |
+
+Bicubic enlargement showed no clear benefit on this small sample.
 
 ## Limitations
 
-- Reading accuracy has not yet been measured on a larger set.
-- A wrong reading can still have a high confidence (0.83 in one test).
+- Reading accuracy is low, and confidence alone does not show whether a reading is correct.
+- Excluding unreadable plates makes the results look better than on all plates.
 - Not tested on Algerian plates or university cameras.
 - EasyOCR is set to Latin letters and digits only.
